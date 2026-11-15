@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Окружение и секреты
+.env
+
+# IDE и ОС
+.idea/
+.vscode/
+.DS_Store
+
+# Логи
+*.log
+# Артефакты локального Redis (тесты брокера)
+dump.rdb

@@ -1,0 +1,19 @@
+# Зависимости проверены вместе на Python 3.13 (актуальные версии на 2026-11-18).
+Django==6.1.3
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+# Аутентификация: JWT (SimpleJWT); DRF-токены не используются намеренно.
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0
+# Асинхронные задачи: отправка писем и импорт прайс-листов.
+celery==5.7.0
+redis==8.1.0
+# ВАЖНО: kombu 5.7.0 (redis-транспорт Celery) импортирует packaging,
+# но не объявляет его зависимостью — ставим явно.
+packaging==26.3
+# Импорт/экспорт прайс-листов.
+PyYAML==6.0.3
+# Чтение .env.
+python-dotenv==1.2.4
+# Продакшен-сервер для Docker.
+gunicorn==27.0.1
