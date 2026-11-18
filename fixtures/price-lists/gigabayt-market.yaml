@@ -1,0 +1,102 @@
+# Демо-прайс-лист магазина «Гигабайт Маркет» (собственный формат проекта).
+# Часть моделей совпадает с «Электроником» — в карточке товара видны офферы обоих магазинов.
+shop: Гигабайт Маркет
+categories:
+  201: Смартфоны
+  202: Ноутбуки
+  203: Наушники
+goods:
+  - id: 501
+    category: 201
+    model: Apple iPhone 15 128GB
+    name: Смартфон Apple iPhone 15 128GB, розовый
+    price: 67490
+    price_rrc: 72990
+    quantity: 20
+    parameters:
+      Бренд: Apple
+      Память: 128 ГБ
+      Цвет: Розовый
+      Экран: '6.1"'
+  - id: 502
+    category: 201
+    model: Apple iPhone 15 256GB
+    name: Смартфон Apple iPhone 15 256GB, зелёный
+    price: 77990
+    price_rrc: 82990
+    quantity: 15
+    parameters:
+      Бренд: Apple
+      Память: 256 ГБ
+      Цвет: Зелёный
+      Экран: '6.1"'
+  - id: 503
+    category: 201
+    model: Samsung Galaxy S24 256GB
+    name: Смартфон Samsung Galaxy S24 256GB, чёрный
+    price: 73990
+    price_rrc: 79990
+    quantity: 18
+    parameters:
+      Бренд: Samsung
+      Память: 256 ГБ
+      Цвет: Чёрный
+      Экран: '6.2"'
+  - id: 504
+    category: 201
+    model: Google Pixel 8 256GB
+    name: Смартфон Google Pixel 8 256GB, обсидиановый
+    price: 66990
+    price_rrc: 69990
+    quantity: 9
+    parameters:
+      Бренд: Google
+      Память: 256 ГБ
+      Цвет: Обсидиановый
+      Экран: '6.2"'
+  - id: 601
+    category: 202
+    model: MacBook Air 13 M3 256GB
+    name: Ноутбук Apple MacBook Air 13" M3 256GB, звёздно-серый
+    price: 118990
+    price_rrc: 129990
+    quantity: 6
+    parameters:
+      Бренд: Apple
+      Память: 256 ГБ SSD
+      Процессор: Apple M3
+      Экран: '13.6"'
+  - id: 602
+    category: 202
+    model: ASUS Vivobook 15 16GB 512GB
+    name: Ноутбук ASUS Vivobook 15, 16 ГБ / 512 ГБ SSD
+    price: 65990
+    price_rrc: 72990
+    quantity: 10
+    parameters:
+      Бренд: ASUS
+      Память: 16 ГБ / 512 ГБ SSD
+      Процессор: Intel Core i5
+      Экран: '15.6"'
+  - id: 701
+    category: 203
+    model: Apple AirPods Pro 2 USB-C
+    name: Наушники Apple AirPods Pro 2 (USB-C)
+    price: 20990
+    price_rrc: 24990
+    quantity: 40
+    parameters:
+      Бренд: Apple
+      Тип: Вкладыши
+      Шумоподавление: Активное
+  - id: 702
+    category: 203
+    model: JBL Tune 770NC
+    name: Наушники JBL Tune 770NC, белые
+    price: 8990
+    price_rrc: 10990
+    quantity: 25
+    parameters:
+      Бренд: JBL
+      Тип: Накладные
+      Шумоподавление: Активное

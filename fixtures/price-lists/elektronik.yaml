@@ -1,0 +1,124 @@
+# Демо-прайс-лист магазина «Электроник» (собственный формат проекта).
+shop: Электроник
+categories:
+  101: Смартфоны
+  102: Ноутбуки
+  103: Наушники
+  104: Планшеты
+goods:
+  - id: 10001
+    category: 101
+    model: Apple iPhone 15 128GB
+    name: Смартфон Apple iPhone 15 128GB, чёрный
+    price: 68990
+    price_rrc: 72990
+    quantity: 14
+    parameters:
+      Бренд: Apple
+      Память: 128 ГБ
+      Цвет: Чёрный
+      Экран: '6.1"'
+  - id: 10002
+    category: 101
+    model: Apple iPhone 15 256GB
+    name: Смартфон Apple iPhone 15 256GB, синий
+    price: 78990
+    price_rrc: 82990
+    quantity: 9
+    parameters:
+      Бренд: Apple
+      Память: 256 ГБ
+      Цвет: Синий
+      Экран: '6.1"'
+  - id: 10003
+    category: 101
+    model: Samsung Galaxy S24 256GB
+    name: Смартфон Samsung Galaxy S24 256GB, фиолетовый
+    price: 74990
+    price_rrc: 79990
+    quantity: 11
+    parameters:
+      Бренд: Samsung
+      Память: 256 ГБ
+      Цвет: Фиолетовый
+      Экран: '6.2"'
+  - id: 10004
+    category: 101
+    model: Xiaomi 14 512GB
+    name: Смартфон Xiaomi 14 512GB, белый
+    price: 64990
+    price_rrc: 69990
+    quantity: 7
+    parameters:
+      Бренд: Xiaomi
+      Память: 512 ГБ
+      Цвет: Белый
+      Экран: '6.36"'
+  - id: 20001
+    category: 102
+    model: MacBook Air 13 M3 256GB
+    name: Ноутбук Apple MacBook Air 13" M3 256GB, полночный
+    price: 119990
+    price_rrc: 129990
+    quantity: 5
+    parameters:
+      Бренд: Apple
+      Память: 256 ГБ SSD
+      Процессор: Apple M3
+      Экран: '13.6"'
+  - id: 20002
+    category: 102
+    model: Lenovo IdeaPad Slim 5 16GB 512GB
+    name: Ноутбук Lenovo IdeaPad Slim 5, 16 ГБ / 512 ГБ SSD
+    price: 74990
+    price_rrc: 82990
+    quantity: 8
+    parameters:
+      Бренд: Lenovo
+      Память: 16 ГБ / 512 ГБ SSD
+      Процессор: AMD Ryzen 7
+      Экран: '14"'
+  - id: 30001
+    category: 103
+    model: Apple AirPods Pro 2 USB-C
+    name: Наушники Apple AirPods Pro 2 с чехлом USB-C
+    price: 21990
+    price_rrc: 24990
+    quantity: 30
+    parameters:
+      Бренд: Apple
+      Тип: Вкладыши
+      Шумоподавление: Активное
+  - id: 30002
+    category: 103
+    model: Sony WH-1000XM5
+    name: Наушники Sony WH-1000XM5, чёрные
+    price: 31990
+    price_rrc: 34990
+    quantity: 12
+    parameters:
+      Бренд: Sony
+      Тип: Накладные
+      Шумоподавление: Активное
+  - id: 40001
+    category: 104
+    model: Apple iPad 10.9 64GB
+    name: Планшет Apple iPad 10.9" 64GB, серебристый
+    price: 44990
+    price_rrc: 49990
+    quantity: 10
+    parameters:
+      Бренд: Apple
+      Память: 64 ГБ
+      Экран: '10.9"'
+  - id: 40002
+    category: 104
+    model: Samsung Galaxy Tab S9 128GB
+    name: Планшет Samsung Galaxy Tab S9 128GB, бежевый
+    price: 59990
+    price_rrc: 64990
+    quantity: 6
+    parameters:
+      Бренд: Samsung
+      Память: 128 ГБ
+      Экран: '11"'
