@@ -1,5 +1,6 @@
 """Сериализаторы каталога."""
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from catalog.models import Category, Product, ProductInfo, ProductParameter, Shop
@@ -71,6 +72,7 @@ class ProductInfoDetailSerializer(ProductInfoSerializer):
     class Meta(ProductInfoSerializer.Meta):
         fields = ProductInfoSerializer.Meta.fields + ("offers",)
 
+    @extend_schema_field(ProductInfoSerializer(many=True))
     def get_offers(self, obj):
         others = (
             ProductInfo.objects.filter(product_id=obj.product_id, shop__state=True)

@@ -4,7 +4,8 @@ from decimal import Decimal, InvalidOperation
 
 from django.db.models import Count, Q
 from django.http import HttpResponse
-from rest_framework import generics, status
+from drf_spectacular.utils import extend_schema, inline_serializer, OpenApiTypes
+from rest_framework import generics, serializers, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -131,6 +132,17 @@ class ProductDetailView(generics.RetrieveAPIView):
     queryset = _product_queryset()
 
 
+@extend_schema(
+    methods=["GET"],
+    responses={200: ShopSerializer},
+    description="Текущий статус приёма заказов магазином.",
+)
+@extend_schema(
+    methods=["PUT"],
+    request=PartnerStateSerializer,
+    responses={200: ShopSerializer},
+    description="Переключить статус приёма заказов.",
+)
 class PartnerStateView(APIView):
     """Статус приёма заказов магазином: GET — текущий, PUT — переключить."""
 
@@ -149,6 +161,32 @@ class PartnerStateView(APIView):
         return Response(ShopSerializer(shop).data)
 
 
+@extend_schema(
+    request={
+        "multipart/form-data": inline_serializer(
+            name="PriceListFileUpload",
+            fields={"file": serializers.FileField(required=False)},
+        ),
+        "application/json": inline_serializer(
+            name="PriceListUrlUpload",
+            fields={"url": serializers.URLField(required=False)},
+        ),
+    },
+    responses={
+        200: inline_serializer(
+            name="PriceListUploadResult",
+            fields={
+                "status": serializers.CharField(),
+                "detail": serializers.CharField(),
+            },
+        ),
+        400: inline_serializer(
+            name="PriceListUploadError",
+            fields={"detail": serializers.CharField()},
+        ),
+    },
+    description="Загрузка прайс-листа: файл «file» (multipart) или JSON {\"url\": \"...\"}.",
+)
 class PartnerPriceUploadView(APIView):
     """Загрузка прайс-листа: файл «file» (multipart) или JSON {"url": "..."}.
 
@@ -195,6 +233,10 @@ class PartnerPriceUploadView(APIView):
         return Response({"status": "ok", "detail": "Импорт прайс-листа запущен."})
 
 
+@extend_schema(
+    responses={(200, "text/yaml"): OpenApiTypes.BINARY},
+    description="Выгрузка прайс-листа своего магазина в YAML.",
+)
 class PartnerExportView(APIView):
     """Выгрузка прайс-листа своего магазина в YAML (совместим с загрузкой)."""
 

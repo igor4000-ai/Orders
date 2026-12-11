@@ -1,6 +1,7 @@
 """API аккаунтов: регистрация, подтверждение email, JWT, профиль, контакты."""
 
-from rest_framework import generics, status
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import generics, serializers, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -15,6 +16,15 @@ from accounts.serializers import (
     UserSerializer,
 )
 from accounts.services import confirm_email, register_user, reset_password
+
+# Единый формат ответа «уведомление» для schema-документации.
+_MESSAGE_RESPONSE = inline_serializer(
+    name="MessageResponse",
+    fields={
+        "status": serializers.CharField(),
+        "detail": serializers.CharField(),
+    },
+)
 
 
 class RegisterView(generics.CreateAPIView):
@@ -42,6 +52,14 @@ class RegisterView(generics.CreateAPIView):
         )
 
 
+@extend_schema(
+    request=ConfirmEmailSerializer,
+    responses={
+        200: _MESSAGE_RESPONSE,
+        400: _MESSAGE_RESPONSE,
+    },
+    description="Подтверждение email по токену из письма.",
+)
 class ConfirmEmailView(APIView):
     """Подтверждение email: POST {"email": "...", "token": "..."}."""
 
@@ -59,6 +77,14 @@ class ConfirmEmailView(APIView):
         )
 
 
+@extend_schema(
+    request=PasswordResetSerializer,
+    responses={
+        200: _MESSAGE_RESPONSE,
+        400: _MESSAGE_RESPONSE,
+    },
+    description="Запрос нового пароля на email.",
+)
 class PasswordResetView(APIView):
     """Сброс пароля: на email высылается новый пароль (если найден)."""
 

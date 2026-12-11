@@ -1,6 +1,7 @@
 """API корзины и заказов (покупатель + партнёр)."""
 
 from django.db.models import Prefetch
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.generics import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
@@ -30,6 +31,31 @@ ITEMS_PREFETCH = Prefetch(
 )
 
 
+@extend_schema(
+    methods=["GET"],
+    responses={200: OrderSerializer},
+    description="Текущая корзина (создаётся пустой при первом обращении).",
+)
+@extend_schema(
+    methods=["POST"],
+    request=BasketAddSerializer,
+    responses={201: OrderSerializer},
+    description="Добавить позиции в корзину.",
+)
+@extend_schema(
+    methods=["PUT"],
+    request=BasketUpdateSerializer,
+    responses={200: OrderSerializer},
+    description="Изменить количества позиций.",
+)
+@extend_schema(
+    methods=["DELETE"],
+    request={
+        "application/json": BasketRemoveSerializer,
+    },
+    responses={200: OrderSerializer},
+    description="Удалить позиции или очистить корзину без body.",
+)
 class BasketView(APIView):
     """Корзина покупателя.
 
@@ -70,6 +96,17 @@ class BasketView(APIView):
         return Response(OrderSerializer(basket).data)
 
 
+@extend_schema(
+    methods=["GET"],
+    responses={200: OrderSerializer(many=True)},
+    description="История заказов покупателя (корзина исключена).",
+)
+@extend_schema(
+    methods=["POST"],
+    request=CheckoutSerializer,
+    responses={201: OrderSerializer},
+    description="Оформить заказ из корзины.",
+)
 class OrdersView(APIView):
     """История заказов (GET) и оформление заказа (POST)."""
 
@@ -97,6 +134,10 @@ class OrderDetailView(APIView):
 
     permission_classes = (IsAuthenticated,)
 
+    @extend_schema(
+        responses={200: OrderSerializer},
+        operation_id="order_detail",
+    )
     def get(self, request, pk):
         order = get_object_or_404(
             request.user.orders.exclude(status=Order.Status.BASKET)
@@ -107,6 +148,10 @@ class OrderDetailView(APIView):
         return Response(OrderSerializer(order).data)
 
 
+@extend_schema(
+    responses={200: PartnerOrderSerializer(many=True)},
+    description="Заказы моего магазина: только его позиции + данные доставки.",
+)
 class PartnerOrderListView(APIView):
     """Заказы моего магазина: только его позиции, с данными доставки.
 
@@ -144,6 +189,11 @@ class PartnerOrderListView(APIView):
         return Response(serializer.data)
 
 
+@extend_schema(
+    request=PartnerOrderStatusSerializer,
+    responses={200: PartnerOrderSerializer},
+    description="Смена статуса заказа магазином.",
+)
 class PartnerOrderStatusView(APIView):
     """Смена статуса заказа: PATCH /partner/orders/{id}/ {"status": "..."}."""
 

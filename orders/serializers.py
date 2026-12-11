@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 
+from drf_spectacular.utils import extend_schema_field, inline_serializer
 from rest_framework import serializers
 
 from accounts.models import Contact
@@ -105,6 +106,7 @@ class PartnerOrderSerializer(OrderSerializer):
     class Meta(OrderSerializer.Meta):
         fields = OrderSerializer.Meta.fields + ("buyer",)
 
+    @extend_schema_field(OrderItemSerializer(many=True))
     def get_items(self, obj):
         # partner_items — отфильтрованный prefetch из представления
         items = getattr(obj, "partner_items", None)
@@ -120,6 +122,13 @@ class PartnerOrderSerializer(OrderSerializer):
             items = obj.items.filter(product_info__shop=shop)
         return str(sum((item.total for item in items), Decimal("0")))
 
+    @extend_schema_field(inline_serializer(
+        name="BuyerInfo",
+        fields={
+            "email": serializers.EmailField(),
+            "full_name": serializers.CharField(),
+        },
+    ))
     def get_buyer(self, obj):
         return {
             "email": obj.user.email,
